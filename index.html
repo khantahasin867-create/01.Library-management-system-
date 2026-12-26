@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LibManager — Library Management System</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <i class="fa-solid fa-book-open-reader"></i>
+          <span>LibManager</span>
+        </div>
+        <button class="close-sidebar" id="closeSidebar" aria-label="Close Sidebar">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-section="dashboard">
+          <i class="fa-solid fa-chart-pie"></i>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-section="books">
+          <i class="fa-solid fa-book"></i>
+          <span>Books</span>
+        </button>
+        <button class="nav-item" data-section="students">
+          <i class="fa-solid fa-user-graduate"></i>
+          <span>Students</span>
+        </button>
+        <button class="nav-item" data-section="transactions">
+          <i class="fa-solid fa-right-left"></i>
+          <span>Issue & Return</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-outline-danger btn-sm w-100" id="resetDataBtn">
+          <i class="fa-solid fa-rotate-left"></i> Reset Sample Data
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" aria-label="Open Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <h1 id="pageTitle">Dashboard</h1>
+        </div>
+        <div class="topbar-right">
+          <span class="date-badge" id="currentDate"></span>
+        </div>
+      </header>
+
+      <!-- Sections -->
+      <div class="content-body">
+        <!-- Dashboard Section -->
+        <section id="section-dashboard" class="section active">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon blue"><i class="fa-solid fa-book"></i></div>
+              <div class="stat-info">
+                <p>Total Books</p>
+                <h2 id="statTotalBooks">0</h2>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon orange"><i class="fa-solid fa-hand-holding-heart"></i></div>
+              <div class="stat-info">
+                <p>Issued Books</p>
+                <h2 id="statIssuedBooks">0</h2>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div>
+              <div class="stat-info">
+                <p>Available Books</p>
+                <h2 id="statAvailableBooks">0</h2>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon purple"><i class="fa-solid fa-user-graduate"></i></div>
+              <div class="stat-info">
+                <p>Total Students</p>
+                <h2 id="statTotalStudents">0</h2>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Recent Issue & Return Activity</h3>
+              <button class="btn btn-primary btn-sm" id="quickIssueBtn">
+                <i class="fa-solid fa-plus"></i> Issue Book
+              </button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Book</th>
+                    <th>Student</th>
+                    <th>Issue Date</th>
+                    <th>Return Date</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="recentActivityTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Books Section -->
+        <section id="section-books" class="section">
+          <div class="card">
+            <div class="card-header flex-wrap">
+              <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="bookSearch" placeholder="Search books by title, author, or category..." />
+              </div>
+              <button class="btn btn-primary" id="openAddBookModal">
+                <i class="fa-solid fa-plus"></i> Add New Book
+              </button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>Category</th>
+                    <th>Total</th>
+                    <th>Available</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="booksTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Students Section -->
+        <section id="section-students" class="section">
+          <div class="card">
+            <div class="card-header flex-wrap">
+              <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="studentSearch" placeholder="Search students by name, ID, or department..." />
+              </div>
+              <button class="btn btn-primary" id="openAddStudentModal">
+                <i class="fa-solid fa-user-plus"></i> Add Student
+              </button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Student ID</th>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Email</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="studentsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Issue & Return Section -->
+        <section id="section-transactions" class="section">
+          <div class="card">
+            <div class="card-header flex-wrap">
+              <div class="filter-group">
+                <button class="btn btn-sm btn-filter active" data-filter="all">All</button>
+                <button class="btn btn-sm btn-filter" data-filter="Issued">Issued</button>
+                <button class="btn btn-sm btn-filter" data-filter="Returned">Returned</button>
+              </div>
+              <button class="btn btn-primary" id="openIssueModal">
+                <i class="fa-solid fa-plus"></i> Issue Book
+              </button>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Book</th>
+                    <th>Student</th>
+                    <th>Issue Date</th>
+                    <th>Return Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="transactionsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Book Modal -->
+  <div class="modal-overlay" id="bookModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="bookModalTitle">Add New Book</h3>
+        <button class="modal-close" data-close="bookModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="bookForm">
+        <input type="hidden" id="bookId" />
+        <div class="form-group">
+          <label for="bookTitle">Book Title</label>
+          <input type="text" id="bookTitle" required placeholder="e.g., Clean Code" />
+        </div>
+        <div class="form-group">
+          <label for="bookAuthor">Author</label>
+          <input type="text" id="bookAuthor" required placeholder="e.g., Robert C. Martin" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="bookCategory">Category</label>
+            <select id="bookCategory" required>
+              <option value="Programming">Programming</option>
+              <option value="Science">Science</option>
+              <option value="Literature">Literature</option>
+              <option value="History">History</option>
+              <option value="Mathematics">Mathematics</option>
+              <option value="Business">Business</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="bookQuantity">Quantity</label>
+            <input type="number" id="bookQuantity" min="1" required value="5" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="bookModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Book</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Student Modal -->
+  <div class="modal-overlay" id="studentModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="studentModalTitle">Add Student</h3>
+        <button class="modal-close" data-close="studentModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="studentForm">
+        <input type="hidden" id="studentEditId" />
+        <div class="form-group">
+          <label for="studentCode">Student ID</label>
+          <input type="text" id="studentCode" required placeholder="e.g., STU-105" />
+        </div>
+        <div class="form-group">
+          <label for="studentName">Full Name</label>
+          <input type="text" id="studentName" required placeholder="e.g., Rahim Ahmed" />
+        </div>
+        <div class="form-group">
+          <label for="studentDept">Department</label>
+          <input type="text" id="studentDept" required placeholder="e.g., Computer Science" />
+        </div>
+        <div class="form-group">
+          <label for="studentEmail">Email</label>
+          <input type="email" id="studentEmail" required placeholder="e.g., rahim@example.com" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="studentModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Issue Book Modal -->
+  <div class="modal-overlay" id="issueModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Issue a Book</h3>
+        <button class="modal-close" data-close="issueModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="issueForm">
+        <div class="form-group">
+          <label for="issueBookSelect">Select Book</label>
+          <select id="issueBookSelect" required></select>
+        </div>
+        <div class="form-group">
+          <label for="issueStudentSelect">Select Student</label>
+          <select id="issueStudentSelect" required></select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="issueDate">Issue Date</label>
+            <input type="date" id="issueDate" required />
+          </div>
+          <div class="form-group">
+            <label for="returnDate">Return Date</label>
+            <input type="date" id="returnDate" required />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="issueModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Issue Book</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
