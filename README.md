@@ -1,28 +1,24 @@
 <div align="center">
 
-# 📚 LibManager
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=220&section=header&text=LibManager&fontSize=70&fontColor=ffffff&desc=Library%20Management%20System&descSize=22&descAlignY=62&fontAlignY=40" width="100%" alt="LibManager, Library Management System" />
 
-### Library Management System
-
-A clean, responsive web app for managing books, students, and book lending,<br>built with HTML, CSS, and vanilla JavaScript. No backend required.
+**Manage books, students, and lending from one clean dashboard.**<br>
+No server. No database. Just open it in your browser.
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![LocalStorage](https://img.shields.io/badge/Storage-LocalStorage-4CAF50?style=for-the-badge)
+
+![Last Commit](https://img.shields.io/github/last-commit/khantahasin867-create/01.Library-management-system-?style=flat-square)
+![Repo Size](https://img.shields.io/github/repo-size/khantahasin867-create/01.Library-management-system-?style=flat-square)
+![Stars](https://img.shields.io/github/stars/khantahasin867-create/01.Library-management-system-?style=flat-square)
+
+[Features](#-features) • [Workflow](#-workflow) • [Getting Started](#-getting-started) • [Deployment](#-deployment) • [Author](#-author)
 
 </div>
 
 ---
-
-## 📖 Table of Contents
-
-- [Features](#-features)
-- [Tech Stack](#-tech-stack)
-- [Project Structure](#-project-structure)
-- [Getting Started](#-getting-started)
-- [How to Use](#-how-to-use)
-- [Deployment](#-deployment)
-- [Author](#-author)
 
 ## ✨ Features
 
@@ -35,6 +31,17 @@ A clean, responsive web app for managing books, students, and book lending,<br>b
 | 💾 **Persistence** | Data is saved in the browser using LocalStorage |
 | ♻️ **Reset** | Restore the sample data with one click |
 | 📱 **Responsive** | Designed for desktop, tablet, and mobile screens |
+
+## 🔄 Workflow
+
+```mermaid
+flowchart LR
+    A[📘 Add Books] --> C[📤 Issue Book]
+    B[🎓 Add Students] --> C
+    C --> D[📥 Return Book]
+    C --> E[📊 Dashboard]
+    D --> E
+```
 
 ## 🛠 Tech Stack
 
@@ -101,6 +108,8 @@ To host with GitHub Pages:
 
 <div align="center">
 
-⭐ If you find this project useful, consider giving it a star!
+⭐ **If you find this project useful, consider giving it a star!**
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=100&section=footer" width="100%" alt="" />
 
 </div>
